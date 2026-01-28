@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voskors - Mobile Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-primary: #1e3a5f;
+      --color-primary-dark: #152a45;
+      --color-accent: #e85d04;
+      --color-accent-hover: #d14f00;
+      --color-text: #333333;
+      --color-text-light: #666666;
+      --color-bg: #ffffff;
+      --color-bg-alt: #f5f5f5;
+      --color-emergency: #dc2626;
+      --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --header-height: 70px;
+      --radius-md: 8px;
+      --radius-lg: 16px;
+      --radius-full: 9999px;
+      --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body { font-family: var(--font-family); line-height: 1.6; color: var(--color-text); background: var(--color-bg); }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    h1, h2, h3 { line-height: 1.2; font-weight: 700; color: var(--color-primary); }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
+
+    /* Header */
+    .header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    .header__inner { display: flex; align-items: center; justify-content: space-between; height: var(--header-height); }
+    .header__logo { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: 1.125rem; color: var(--color-primary); }
+    .header__logo-placeholder { width: 40px; height: 40px; background: var(--color-primary); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; }
+    .header__nav { display: none; }
+    .header__nav-list { display: flex; gap: 2rem; }
+    .header__nav-link { font-weight: 500; color: var(--color-text); }
+    .header__phone { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; color: var(--color-primary); padding: 0.5rem 1rem; background: var(--color-bg-alt); border-radius: var(--radius-full); }
+    .header__phone-icon { width: 18px; height: 18px; }
+    .header__phone-text { display: none; }
+    .header__menu-toggle { display: flex; flex-direction: column; gap: 5px; padding: 0.5rem; background: none; border: none; cursor: pointer; }
+    .header__menu-toggle span { width: 24px; height: 2px; background: var(--color-primary); }
+    @media (min-width: 768px) {
+      .header__nav { display: block; }
+      .header__phone-text { display: inline; }
+      .header__menu-toggle { display: none; }
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center;
+      padding-top: var(--header-height);
+      background: linear-gradient(135deg, var(--color-bg), var(--color-bg-alt));
+      position: relative; overflow: hidden;
+    }
+    .hero__bg-shape { position: absolute; border-radius: 50%; opacity: 0.08; background: var(--color-primary); }
+    .hero__bg-shape--1 { width: 500px; height: 500px; top: -150px; right: -150px; }
+    .hero__bg-shape--2 { width: 400px; height: 400px; bottom: -100px; left: -100px; background: var(--color-accent); }
+    .hero__content { position: relative; z-index: 1; text-align: center; padding: 2rem 0; max-width: 800px; margin: 0 auto; }
+    .hero__badge { display: inline-flex; padding: 0.5rem 1.5rem; background: rgba(30,58,95,0.1); color: var(--color-primary); font-size: 0.875rem; font-weight: 600; border-radius: var(--radius-full); margin-bottom: 1.5rem; }
+    .hero__headline { font-size: 2rem; margin-bottom: 1.5rem; color: var(--color-primary); }
+    .hero__subline { font-size: 1.125rem; color: var(--color-text-light); margin-bottom: 2rem; }
+    .hero__actions { display: flex; flex-direction: column; align-items: center; gap: 1rem; margin-bottom: 3rem; }
+    .hero__cta { display: inline-flex; align-items: center; gap: 0.5rem; padding: 1rem 2rem; background: var(--color-accent); color: white; font-weight: 600; font-size: 1.125rem; border-radius: var(--radius-full); }
+    .hero__cta-icon { width: 20px; height: 20px; }
+    .hero__cta-secondary { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--color-primary); font-weight: 600; }
+    .hero__cta-secondary svg { width: 18px; height: 18px; }
+    .hero__trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; }
+    .hero__trust-item { display: flex; align-items: center; gap: 0.5rem; color: var(--color-text-light); font-size: 0.875rem; }
+    .hero__trust-item svg { width: 18px; height: 18px; color: var(--color-accent); }
+    @media (min-width: 768px) {
+      .hero__headline { font-size: 2.5rem; }
+      .hero__actions { flex-direction: row; justify-content: center; }
+    }
+    @media (min-width: 1024px) { .hero__headline { font-size: 3.5rem; } }
+
+    /* Services */
+    .services { background: var(--color-bg-alt); padding: 4rem 0; }
+    .services__header { text-align: center; margin-bottom: 3rem; }
+    .services__title { font-size: 2rem; margin-bottom: 1rem; }
+    .services__subtitle { font-size: 1.125rem; color: var(--color-text-light); }
+    .services__grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    .services__card { background: white; border-radius: var(--radius-lg); padding: 1.5rem; box-shadow: var(--shadow-md); }
+    .services__card-icon-wrapper { width: 80px; height: 80px; border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; }
+    .services__card-icon-wrapper--heizung { background: linear-gradient(135deg, #ff6b35, #f7931e); }
+    .services__card-icon-wrapper--sanitaer { background: linear-gradient(135deg, #4fc3f7, #29b6f6); }
+    .services__card-icon-wrapper--solar { background: linear-gradient(135deg, #ffd93d, #ff9800); }
+    .services__card-icon-wrapper--lueftung { background: linear-gradient(135deg, #81c784, #4caf50); }
+    .services__card-icon { width: 40px; height: 40px; color: white; }
+    .services__card-title { font-size: 1.25rem; margin-bottom: 0.5rem; }
+    .services__card-text { color: var(--color-text-light); margin-bottom: 1.5rem; }
+    .services__card-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .services__card-list li { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; }
+    .services__card-list li::before { content: ''; width: 6px; height: 6px; background: var(--color-accent); border-radius: 50%; }
+    @media (min-width: 640px) { .services__grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .services__grid { grid-template-columns: repeat(4, 1fr); } .services__title { font-size: 2.5rem; } }
+
+    /* About */
+    .about { padding: 4rem 0; background: linear-gradient(180deg, var(--color-bg), var(--color-bg-alt)); }
+    .about__content { max-width: 800px; margin: 0 auto; text-align: center; }
+    .about__title { font-size: 2rem; margin-bottom: 1.5rem; }
+    .about__text { font-size: 1.125rem; color: var(--color-text-light); line-height: 1.8; margin-bottom: 3rem; }
+    .about__badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; }
+    .about__badge { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding: 1.5rem; background: white; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); min-width: 150px; }
+    .about__badge-icon { width: 40px; height: 40px; color: var(--color-accent); }
+    .about__badge-value { font-size: 1.5rem; font-weight: 700; color: var(--color-primary); }
+    .about__badge-label { font-size: 0.875rem; color: var(--color-text-light); text-align: center; }
+    @media (min-width: 768px) { .about__title { font-size: 2.5rem; } }
+
+    /* Contact */
+    .contact { padding: 4rem 0; background: var(--color-primary); color: white; }
+    .contact__inner { display: grid; gap: 3rem; }
+    .contact__form-wrapper { background: white; border-radius: var(--radius-lg); padding: 1.5rem; color: var(--color-text); }
+    .contact__title { font-size: 2rem; color: var(--color-primary); margin-bottom: 1.5rem; }
+    .form-progress { display: flex; justify-content: space-between; margin-bottom: 1.5rem; position: relative; }
+    .form-progress::before { content: ''; position: absolute; top: 15px; left: 0; right: 0; height: 2px; background: var(--color-bg-alt); z-index: 0; }
+    .form-progress__step { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; position: relative; z-index: 1; }
+    .form-progress__number { width: 32px; height: 32px; border-radius: 50%; background: var(--color-bg-alt); color: var(--color-text-light); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 0.875rem; }
+    .form-progress__step--active .form-progress__number { background: var(--color-accent); color: white; }
+    .form-progress__step--completed .form-progress__number { background: var(--color-primary); color: white; }
+    .form-progress__label { font-size: 0.875rem; color: var(--color-text-light); display: none; }
+    .form-step { display: none; }
+    .form-step--active { display: block; }
+    .form-step__title { font-size: 1.25rem; color: var(--color-primary); margin-bottom: 1.5rem; }
+    .form-group { margin-bottom: 1.5rem; }
+    .form-group label { display: block; font-weight: 500; margin-bottom: 0.5rem; }
+    .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 1rem; border: 2px solid var(--color-bg-alt); border-radius: var(--radius-md); font: inherit; }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline: none; border-color: var(--color-accent); }
+    .form-group textarea { min-height: 120px; resize: vertical; }
+    .service-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .service-option { position: relative; }
+    .service-option input { position: absolute; opacity: 0; pointer-events: none; }
+    .service-option label { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding: 1.5rem; background: var(--color-bg-alt); border-radius: var(--radius-md); cursor: pointer; border: 2px solid transparent; text-align: center; }
+    .service-option input:checked + label { border-color: var(--color-accent); background: rgba(232,93,4,0.05); }
+    .service-option__icon { width: 40px; height: 40px; color: var(--color-accent); }
+    .service-option__title { font-weight: 600; color: var(--color-primary); }
+    .form-buttons { display: flex; gap: 1rem; margin-top: 1.5rem; }
+    .form-btn { flex: 1; padding: 1rem 1.5rem; border: none; border-radius: var(--radius-md); font-weight: 600; cursor: pointer; }
+    .form-btn--prev { background: var(--color-bg-alt); color: var(--color-text); }
+    .form-btn--next, .form-btn--submit { background: var(--color-accent); color: white; }
+    .contact__info { color: white; }
+    .contact__info-title { font-size: 1.25rem; margin-bottom: 1.5rem; color: white; }
+    .contact__info-item { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem; }
+    .contact__info-icon { width: 24px; height: 24px; color: var(--color-accent); flex-shrink: 0; margin-top: 2px; }
+    .contact__info-text a { color: white; text-decoration: underline; }
+    @media (min-width: 768px) { .form-progress__label { display: block; } .service-options { grid-template-columns: repeat(4, 1fr); } }
+    @media (min-width: 1024px) { .contact__inner { grid-template-columns: 1fr 1fr; gap: 4rem; } .contact__title { font-size: 2.5rem; } }
+
+    /* Footer */
+    .footer { padding: 1.5rem 0; background: var(--color-primary-dark); color: white; }
+    .footer__inner { display: flex; flex-direction: column; align-items: center; gap: 1rem; text-align: center; }
+    .footer__links { display: flex; gap: 1.5rem; }
+    .footer__link { color: rgba(255,255,255,0.7); }
+    .footer__copyright { font-size: 0.875rem; color: rgba(255,255,255,0.5); }
+    @media (min-width: 768px) { .footer__inner { flex-direction: row; justify-content: space-between; } }
+
+    /* Emergency Button */
+    .emergency-btn {
+      position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 999;
+      display: flex; align-items: center; gap: 0.5rem;
+      padding: 1rem 1.5rem; background: var(--color-emergency); color: white;
+      border-radius: var(--radius-full); font-weight: 600;
+      box-shadow: var(--shadow-lg); animation: pulse 2s infinite;
+    }
+    .emergency-btn__icon { width: 20px; height: 20px; }
+    @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(220,38,38,0.4); } 50% { box-shadow: 0 0 0 15px rgba(220,38,38,0); } }
+
+    /* Mobile Menu */
+    .mobile-menu { display: none; position: fixed; top: var(--header-height); left: 0; right: 0; background: white; padding: 1.5rem; box-shadow: var(--shadow-lg); z-index: 999; }
+    .mobile-menu.active { display: block; }
+    .mobile-menu a { display: block; padding: 1rem 0; font-weight: 500; color: var(--color-primary); border-bottom: 1px solid var(--color-bg-alt); }
+    @media (min-width: 768px) { .mobile-menu { display: none !important; } }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="header__logo">
+        <span class="header__logo-placeholder">V</span>
+        <span>Voskors</span>
+      </a>
+      <nav class="header__nav">
+        <ul class="header__nav-list">
+          <li><a href="#leistungen" class="header__nav-link">Leistungen</a></li>
+          <li><a href="#ueber-uns" class="header__nav-link">Über uns</a></li>
+          <li><a href="#kontakt" class="header__nav-link">Kontakt</a></li>
+        </ul>
+      </nav>
+      <a href="tel:+495914278" class="header__phone">
+        <svg class="header__phone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span class="header__phone-text">+49 591 4278</span>
+      </a>
+      <button class="header__menu-toggle" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <nav class="mobile-menu" id="mobileMenu">
+    <a href="#leistungen" onclick="toggleMenu()">Leistungen</a>
+    <a href="#ueber-uns" onclick="toggleMenu()">Über uns</a>
+    <a href="#kontakt" onclick="toggleMenu()">Kontakt</a>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero__bg-shape hero__bg-shape--1"></div>
+      <div class="hero__bg-shape hero__bg-shape--2"></div>
+      <div class="container hero__content">
+        <div class="hero__badge">SHK-Innungsbetrieb seit 1995</div>
+        <h1 class="hero__headline">Ihr Partner für Heizung, Sanitär & Solar in Lingen</h1>
+        <p class="hero__subline">Qualität und Zuverlässigkeit aus dem Emsland. Wir sind für Sie da – von der Beratung bis zur Wartung.</p>
+        <div class="hero__actions">
+          <a href="tel:+495914278" class="hero__cta">
+            <svg class="hero__cta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Jetzt anrufen
+          </a>
+          <a href="#kontakt" class="hero__cta-secondary">
+            Kontakt aufnehmen
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+        <div class="hero__trust">
+          <div class="hero__trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>4,2/5 Google</span>
+          </div>
+          <div class="hero__trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>30 Jahre Erfahrung</span>
+          </div>
+          <div class="hero__trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Schneller Service</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services" id="leistungen">
+      <div class="services__header container">
+        <h2 class="services__title">Unsere Leistungen</h2>
+        <p class="services__subtitle">Kompetenz in allen Bereichen der Haustechnik</p>
+      </div>
+      <div class="services__grid container">
+        <article class="services__card">
+          <div class="services__card-icon-wrapper services__card-icon-wrapper--heizung">
+            <svg class="services__card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="18" height="12" rx="1"/><line x1="7" y1="6" x2="7" y2="18"/><line x1="11" y1="6" x2="11" y2="18"/><line x1="15" y1="6" x2="15" y2="18"/></svg>
+          </div>
+          <h3 class="services__card-title">Heizung</h3>
+          <p class="services__card-text">Ob Neubau, Modernisierung oder Wartung – wir sorgen für wohlige Wärme.</p>
+          <ul class="services__card-list">
+            <li>Zentralheizungsanlagen</li>
+            <li>Wärmepumpen</li>
+            <li>Heizungswartung</li>
+          </ul>
+        </article>
+        <article class="services__card">
+          <div class="services__card-icon-wrapper services__card-icon-wrapper--sanitaer">
+            <svg class="services__card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 12h10a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2z"/><circle cx="12" cy="6" r="2"/><path d="M12 12V8"/></svg>
+          </div>
+          <h3 class="services__card-title">Sanitär</h3>
+          <p class="services__card-text">Von der Reparatur bis zur kompletten Badsanierung.</p>
+          <ul class="services__card-list">
+            <li>Sanitärinstallation</li>
+            <li>Badsanierung</li>
+            <li>Reparaturen</li>
+          </ul>
+        </article>
+        <article class="services__card">
+          <div class="services__card-icon-wrapper services__card-icon-wrapper--solar">
+            <svg class="services__card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="5" r="2"/><path d="M3 13l9-5 9 5"/><rect x="5" y="13" width="14" height="8" rx="1"/></svg>
+          </div>
+          <h3 class="services__card-title">Solar</h3>
+          <p class="services__card-text">Nutzen Sie die Kraft der Sonne für Warmwasser.</p>
+          <ul class="services__card-list">
+            <li>Solaranlagen</li>
+            <li>Erneuerbare Energien</li>
+            <li>Fördermittelberatung</li>
+          </ul>
+        </article>
+        <article class="services__card">
+          <div class="services__card-icon-wrapper services__card-icon-wrapper--lueftung">
+            <svg class="services__card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/></svg>
+          </div>
+          <h3 class="services__card-title">Lüftung & Klima</h3>
+          <p class="services__card-text">Frische Luft und angenehmes Klima.</p>
+          <ul class="services__card-list">
+            <li>Lüftungsanlagen</li>
+            <li>Klimaanlagen</li>
+            <li>Wartung & Service</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="ueber-uns">
+      <div class="container about__content">
+        <h2 class="about__title">Über uns</h2>
+        <p class="about__text">Seit 1995 ist die Firma Voskors Ihr zuverlässiger Partner für Heizung, Sanitär und Solar in Lingen und dem Emsland. Als SHK-Innungsbetrieb stehen wir für Qualität, Fachkompetenz und persönlichen Service.</p>
+        <div class="about__badges">
+          <div class="about__badge">
+            <svg class="about__badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span class="about__badge-value">30</span>
+            <span class="about__badge-label">Jahre Erfahrung</span>
+          </div>
+          <div class="about__badge">
+            <svg class="about__badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <span class="about__badge-value">SHK</span>
+            <span class="about__badge-label">Innungsbetrieb</span>
+          </div>
+          <div class="about__badge">
+            <svg class="about__badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span class="about__badge-value">4,2/5</span>
+            <span class="about__badge-label">Google Bewertung</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="kontakt">
+      <div class="container contact__inner">
+        <div class="contact__form-wrapper">
+          <h2 class="contact__title">Kontaktieren Sie uns</h2>
+          <form id="contact-form" class="contact-form">
+            <div class="form-progress">
+              <div class="form-progress__step form-progress__step--active" data-step="1">
+                <span class="form-progress__number">1</span>
+                <span class="form-progress__label">Service</span>
+              </div>
+              <div class="form-progress__step" data-step="2">
+                <span class="form-progress__number">2</span>
+                <span class="form-progress__label">Details</span>
+              </div>
+              <div class="form-progress__step" data-step="3">
+                <span class="form-progress__number">3</span>
+                <span class="form-progress__label">Kontakt</span>
+              </div>
+            </div>
+            <!-- Step 1 -->
+            <div class="form-step form-step--active" data-step="1">
+              <h3 class="form-step__title">Welchen Service benötigen Sie?</h3>
+              <div class="service-options">
+                <div class="service-option">
+                  <input type="radio" id="service-heizung" name="service" value="Heizung">
+                  <label for="service-heizung">
+                    <svg class="service-option__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="18" height="12" rx="1"/><line x1="7" y1="6" x2="7" y2="18"/><line x1="11" y1="6" x2="11" y2="18"/><line x1="15" y1="6" x2="15" y2="18"/></svg>
+                    <span class="service-option__title">Heizung</span>
+                  </label>
+                </div>
+                <div class="service-option">
+                  <input type="radio" id="service-sanitaer" name="service" value="Sanitär">
+                  <label for="service-sanitaer">
+                    <svg class="service-option__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 12h10a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2z"/><circle cx="12" cy="6" r="2"/></svg>
+                    <span class="service-option__title">Sanitär</span>
+                  </label>
+                </div>
+                <div class="service-option">
+                  <input type="radio" id="service-solar" name="service" value="Solar">
+                  <label for="service-solar">
+                    <svg class="service-option__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="17" cy="5" r="2"/><path d="M3 11l9-7 9 7"/><rect x="5" y="11" width="14" height="10" rx="1"/></svg>
+                    <span class="service-option__title">Solar</span>
+                  </label>
+                </div>
+                <div class="service-option">
+                  <input type="radio" id="service-lueftung" name="service" value="Lüftung">
+                  <label for="service-lueftung">
+                    <svg class="service-option__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/></svg>
+                    <span class="service-option__title">Lüftung</span>
+                  </label>
+                </div>
+              </div>
+              <div class="form-buttons">
+                <button type="button" class="form-btn form-btn--next" onclick="nextStep(2)">Weiter</button>
+              </div>
+            </div>
+            <!-- Step 2 -->
+            <div class="form-step" data-step="2">
+              <h3 class="form-step__title">Beschreiben Sie Ihr Anliegen</h3>
+              <div class="form-group">
+                <label for="message">Was können wir für Sie tun?</label>
+                <textarea id="message" name="message" placeholder="Beschreiben Sie kurz Ihr Anliegen..."></textarea>
+              </div>
+              <div class="form-buttons">
+                <button type="button" class="form-btn form-btn--prev" onclick="prevStep(1)">Zurück</button>
+                <button type="button" class="form-btn form-btn--next" onclick="nextStep(3)">Weiter</button>
+              </div>
+            </div>
+            <!-- Step 3 -->
+            <div class="form-step" data-step="3">
+              <h3 class="form-step__title">Ihre Kontaktdaten</h3>
+              <div class="form-group">
+                <label for="name">Name *</label>
+                <input type="text" id="name" name="name" placeholder="Ihr Name">
+              </div>
+              <div class="form-group">
+                <label for="email">E-Mail *</label>
+                <input type="email" id="email" name="email" placeholder="ihre@email.de">
+              </div>
+              <div class="form-group">
+                <label for="phone">Telefon (optional)</label>
+                <input type="tel" id="phone" name="phone" placeholder="+49 591 ...">
+              </div>
+              <div class="form-buttons">
+                <button type="button" class="form-btn form-btn--prev" onclick="prevStep(2)">Zurück</button>
+                <button type="button" class="form-btn form-btn--submit" onclick="submitForm()">Absenden</button>
+              </div>
+            </div>
+            <!-- Success -->
+            <div class="form-step" data-step="success" style="text-align: center; padding: 2rem;">
+              <svg style="width: 64px; height: 64px; color: #22c55e; margin-bottom: 1rem;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <h3 style="color: var(--color-primary); margin-bottom: 0.5rem;">Vielen Dank!</h3>
+              <p style="color: var(--color-text-light);">Wir melden uns zeitnah bei Ihnen.</p>
+            </div>
+          </form>
+        </div>
+        <div class="contact__info">
+          <h3 class="contact__info-title">Kontakt & Anfahrt</h3>
+          <div class="contact__info-item">
+            <svg class="contact__info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div class="contact__info-text">
+              <strong>R. + H. Voskors GmbH</strong><br>
+              Schüttorfer Straße 35<br>
+              49809 Lingen (Ems)
+            </div>
+          </div>
+          <div class="contact__info-item">
+            <svg class="contact__info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <div class="contact__info-text">
+              <a href="tel:+495914278">+49 591 4278</a><br>
+              <small>Fax: +49 591 59400</small>
+            </div>
+          </div>
+          <div class="contact__info-item">
+            <svg class="contact__info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <div class="contact__info-text">
+              <a href="mailto:info@voskors-lingen.eu">info@voskors-lingen.eu</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <nav class="footer__links">
+        <a href="#" class="footer__link">Impressum</a>
+        <a href="#" class="footer__link">Datenschutz</a>
+      </nav>
+      <p class="footer__copyright">© 2026 R. + H. Voskors GmbH</p>
+    </div>
+  </footer>
+
+  <!-- Emergency Button -->
+  <a href="tel:+495914278" class="emergency-btn">
+    <svg class="emergency-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    Notfall
+  </a>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('mobileMenu').classList.toggle('active');
+    }
+    function nextStep(step) {
+      document.querySelectorAll('.form-step').forEach(s => s.classList.remove('form-step--active'));
+      document.querySelector(`.form-step[data-step="${step}"]`).classList.add('form-step--active');
+      document.querySelectorAll('.form-progress__step').forEach((s, i) => {
+        s.classList.remove('form-progress__step--active', 'form-progress__step--completed');
+        if (i + 1 < step) s.classList.add('form-progress__step--completed');
+        if (i + 1 === step) s.classList.add('form-progress__step--active');
+      });
+    }
+    function prevStep(step) { nextStep(step); }
+    function submitForm() {
+      document.querySelectorAll('.form-step').forEach(s => s.classList.remove('form-step--active'));
+      document.querySelector('.form-step[data-step="success"]').classList.add('form-step--active');
+      document.querySelectorAll('.form-progress__step').forEach(s => s.classList.add('form-progress__step--completed'));
+    }
+  </script>
+</body>
+</html>
